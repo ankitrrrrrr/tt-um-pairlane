@@ -14,7 +14,7 @@ module imem (
     input  wire        we,
     input  wire [5:0]  waddr,
     input  wire [15:0] wdata,
-    input  wire [5:0]  raddr,
+    input  wire [5:0]  next_addr,
     output wire [15:0] rdata
 );
 
@@ -30,7 +30,26 @@ module imem (
         end
     end
 
-    assign rdata = mem[raddr];
+    // One-hot word select advances with the PC. A write to the current
+    // word is visible immediately after the write edge, as before.
+    reg [63:0] select_word;
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n)
+            select_word <= 64'd1;
+        else
+            select_word <= 64'd1 << next_addr;
+    end
+
+    genvar bitno, row;
+    generate
+        for (bitno = 0; bitno < 16; bitno = bitno + 1) begin : g_bit
+            wire [63:0] column;
+            for (row = 0; row < 64; row = row + 1) begin : g_row
+                assign column[row] = mem[row][bitno];
+            end
+            assign rdata[bitno] = |(select_word & column);
+        end
+    endgenerate
 
 endmodule
 

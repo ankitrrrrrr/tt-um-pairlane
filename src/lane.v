@@ -103,13 +103,20 @@ module lane (
     wire [15:0] div_use = (div_cfg == 16'h0) ? 16'd1 : div_cfg;
     wire        tick    = run && (div_cnt <= 16'd1);
 
+    // Decode the incoming PC in parallel with the PC register load.
+    // The memory and the executor see the same PC on every cycle.
+    reg [5:0] n_pc;
+    wire [5:0] fetch_pc = dft_apply  ? dft_apply_state[DFT_L_OFF_PC +: 6] :
+                          dft_freeze ? pc :
+                          (pc_we && !run) ? pc_wdata : n_pc;
+
     imem i_imem (
         .clk   (clk),
         .rst_n (rst_n),
         .we    (imem_we),
         .waddr (imem_waddr),
         .wdata (imem_wdata),
-        .raddr (pc),
+        .next_addr (fetch_pc),
         .rdata (insn)
     );
 
@@ -260,7 +267,7 @@ module lane (
     reg [3:0] n_osr_cnt, n_isr_cnt;
     reg       n_p_lvl, n_q_lvl, n_p_dir, n_q_dir;
     reg       n_r_lvl, n_s_lvl;
-    reg [5:0] n_pc, n_pend;
+    reg [5:0] n_pend;
     reg       n_phase;
     reg [2:0] n_dleft;
     reg       n_armed;

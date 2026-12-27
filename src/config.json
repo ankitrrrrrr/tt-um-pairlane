@@ -15,6 +15,34 @@
   "//": "Users have reported that values up to 80 worked well for them.",
   "PL_TARGET_DENSITY_PCT": 55,
   "SYNTH_STRATEGY": "AREA 0",
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 25,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+  "LAYERS_RC": {
+    "nom_*": {
+      "Metal1": {
+        "res": 0.00084375,
+        "cap": 0.000113494
+      },
+      "Metal2": {
+        "res": 0.000515,
+        "cap": 0.000153483
+      },
+      "Metal3": {
+        "res": 0.000515,
+        "cap": 0.0001518
+      },
+      "Metal4": {
+        "res": 0.000515,
+        "cap": 0.00015145
+      }
+    }
+  },
+  "PL_RESIZER_SETUP_SLACK_MARGIN": 1.5,
+  "GRT_RESIZER_SETUP_SLACK_MARGIN": 1.8,
+  "PL_RESIZER_SETUP_REPAIR_TNS_PCT": 100,
+  "GRT_RESIZER_SETUP_REPAIR_TNS_PCT": 100,
   "RUN_POST_GRT_RESIZER_TIMING": true,
   "PL_RESIZER_HOLD_MAX_BUFFER_PCT": 75,
 
