@@ -1,0 +1,3 @@
+# Host driver runtime deps. spidev is Linux-only and installed per-platform
+# (not pip-pinned here); MockTransport/examples need nothing beyond stdlib.
+pyserial==3.5

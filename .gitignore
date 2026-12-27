@@ -1,0 +1,16 @@
+test/sim_build/
+test/results.xml
+test/__pycache__/
+**/__pycache__/
+*.vcd
+*.fst
+.venv/
+.pytest_cache/
+tt/
+pdk/
+runs/
+src/config_merged.json
+sta/run/
+.docker/
+
+/hardware/

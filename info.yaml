@@ -1,0 +1,43 @@
+project:
+  title: "Pair-lane protocol engine"
+  author: "Ankit Gupta"
+  discord: ""
+  description: "Reprogrammable pin engine. Four lanes run downloadable UART, SPI, I2C and SMBus programs."
+  language: "Verilog"
+  clock_hz: 60000000
+  tiles: "8x4"
+  top_module: "tt_um_pairlane"
+  source_files:
+    - "tt_um_pairlane.v"
+    - "host_spi.v"
+    - "lane.v"
+    - "imem.v"
+    - "pin_map.v"
+
+pinout:
+  ui[0]: "SCK"
+  ui[1]: "MOSI"
+  ui[2]: "CS_n"
+  ui[3]: "DFT_CAPTURE"
+  ui[4]: "DFT_SHIFT_EN"
+  ui[5]: "DFT_SCAN_IN"
+  ui[6]: "DFT_APPLY"
+  ui[7]: "DFT_STRAP"
+  uo[0]: "MISO"
+  uo[1]: "DFT_SCAN_OUT"
+  uo[2]: ""
+  uo[3]: ""
+  uo[4]: ""
+  uo[5]: ""
+  uo[6]: ""
+  uo[7]: ""
+  uio[0]: "pad0"
+  uio[1]: "pad1"
+  uio[2]: "pad2"
+  uio[3]: "pad3"
+  uio[4]: "pad4"
+  uio[5]: "pad5"
+  uio[6]: "pad6"
+  uio[7]: "pad7"
+
+yaml_version: 6

@@ -1,0 +1,5 @@
+# Dev/test deps pinned to the versions in the working .venv (cocotb 2.1.0
+# runs test/ and verif/ suites; pytest runs driver/tests/).
+cocotb==2.1.0
+pytest==8.4.2
+-r driver/requirements.txt
