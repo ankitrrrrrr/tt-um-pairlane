@@ -1,17 +1,4 @@
-"""Host driver for the pair-lane protocol engine (docs/SPEC.md section 3/4).
-
-The chip is loaded over a dedicated SPI-mode-0 host port that is *async* to
-the 60 MHz lane clock: ``host_spi.v`` passes SCK/MOSI/CS_n through two-flop
-synchronizers, so SCK half-periods must span several lane clocks. Hard cap
-for initial bring-up: **SCK <= 2 MHz at 60 MHz clk** (the cocotb benches hold
-each SCK half-cycle for ~6 clk); the driver defaults to 1 MHz and warns above
-the cap. Sample MISO in mode 0 — it changes on the synchronized falling SCK
-edge after a completed word, and a word's MISO carries the *previous* word's
-result. Reads therefore transfer a READ word followed by a NOP word.
-
-No ROLE/ROLEMAP helpers are exposed (ROLE is a no-effect host label; see
-``isa.py``). Generic register access remains available via write_reg/read_reg.
-"""
+"""Pair-Lane mode-0 host SPI. Keep CS low for READ and its reply word."""
 
 import warnings
 from collections import deque
@@ -56,6 +43,11 @@ class Transport:
     def transfer_word(self, word):
         raise NotImplementedError
 
+    def transfer_read(self, command):
+        """Send READ and NOP without deasserting chip select."""
+        self.transfer_word(command)
+        return self.transfer_word(0)
+
     def close(self):
         pass
 
@@ -78,7 +70,7 @@ class Transport:
 
 
 class SpiDevTransport(Transport):
-    """Direct SPI master via Linux spidev (e.g. /dev/spidev0.0 on the host MCU/board)."""
+    """Linux SPI master using spidev."""
 
     def __init__(self, device="/dev/spidev0.0", sck_hz=DEFAULT_SCK_HZ):
         try:
@@ -97,7 +89,7 @@ class SpiDevTransport(Transport):
         self._spi.no_cs = False
 
     def begin(self):
-        pass  # spidev asserts CS per transfer; framing is one word per transfer here
+        pass  # The kernel controls CS for each xfer2 call.
 
     def end(self):
         pass
@@ -107,18 +99,21 @@ class SpiDevTransport(Transport):
         out = self._spi.xfer2(data)
         return int.from_bytes(bytes(out), "big")
 
+    def transfer_read(self, command):
+        # CS falling clears the MISO shifter. Two xfer2 calls lose the reply.
+        tx = command.to_bytes(4, "big") + bytes(4)
+        rx = self._spi.xfer2(list(tx))
+        if len(rx) != 8:
+            raise PairlaneError("Incomplete SPI read")
+        return int.from_bytes(bytes(rx[4:]), "big")
+
     def close(self):  # pragma: no cover - hardware path
         self._spi.close()
 
 
 class SerialBridgeTransport(Transport):
-    """USB-serial transport to a bridge firmware (Pico-class host, future work).
-
-    Bridge protocol (driver-defined; firmware must implement it): CS is held
-    low for a session between ``begin``/``end``. Each host word is sent as one
-    line of 8 uppercase hex digits + ``\\n``; the bridge replies with one line
-    of 8 hex digits (the MISO word) + ``\\n``. ``begin``/``end`` lines are
-    ``CS0``/``CS1`` with no reply.
+    """CS0 selects the device and CS1 releases it. Each SPI word and reply
+    is one line of eight hex digits. Select and release have no reply.
     """
 
     def __init__(self, port, baudrate=115200, sck_hz=DEFAULT_SCK_HZ, timeout=2.0):
@@ -307,8 +302,13 @@ class Pairlane:
 
     def read_reg(self, lane, addr):
         """Previous-word semantics: READ word, then NOP returns {00, addr, rdata}."""
-        self._transfer(isa.host_word(isa.SPI_READ, lane, addr, 0))
-        res = self._transfer(isa.host_word(isa.SPI_NOP, 0, 0, 0))
+        command = isa.host_word(isa.SPI_READ, lane, addr, 0)
+        if hasattr(self.transport, "transfer_read"):
+            res = self.transport.transfer_read(command) & 0xFFFFFFFF
+        else:
+            # Legacy transports hold CS from begin() to end().
+            self._transfer(command)
+            res = self.nop()
         if (res >> 24) & 0xFF:
             raise PairlaneError(f"READ result byte [31:24] non-zero: {res:#010x}")
         if ((res >> 16) & 0xFF) != (addr & 0xFF):

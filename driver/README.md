@@ -78,9 +78,9 @@ constant for it. Generic `write_reg/read_reg` remain for bench parity.
 
 ## Transports
 
-- `SpiDevTransport("/dev/spidev0.0")` — direct Linux SPI master (mode 0).
+- `SpiDevTransport("/dev/spidev0.0")` — direct Linux SPI master (mode 0). READ and NOP share one eight-byte transfer to keep chip select low.
 - `SerialBridgeTransport("/dev/ttyACM0")` — USB-serial to a Pico-class bridge
-  (firmware is future work; bridge protocol is driver-defined: `CS0`/`CS1`
+  (see the [bridge implementation](../fpga/pico_bridge.py) and [mock tests](tests/test_bridge.py): `CS0`/`CS1`
   lines frame a session, each host word is one line of 8 hex digits, reply
   is the 8-digit MISO word).
 - `MockTransport` — in-memory SPEC §3/§4 model with previous-word semantics

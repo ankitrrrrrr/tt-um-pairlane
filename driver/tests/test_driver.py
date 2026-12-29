@@ -244,3 +244,30 @@ def test_host_encoded_can_and_presence():
         transmit(0x123, b"\x55" * 8)  # alternating data exceeds instruction budget
     reset = programs.build("onewire-reset")
     assert reset.pinmode == 1 and reset.div == 300 and len(reset.words) == 30
+
+
+def test_spidev_read_and_nop_share_chip_select(monkeypatch):
+    """Every xfer2 starts with a fresh CS, clearing the previous result."""
+    import sys
+    from types import SimpleNamespace
+    from pairlane.host import SpiDevTransport
+
+    calls = []
+
+    def transaction(tx):
+        calls.append(bytes(tx))
+        # The first 32 bits in each transaction always read zero.
+        if len(tx) == 4:
+            return [0] * 4
+        assert len(tx) == 8 and tx[4:] == [0] * 4
+        addr = tx[1]
+        return [0] * 4 + [0, addr, 0x50, 0x31]
+
+    dev = SimpleNamespace(open=lambda bus, dev: None, xfer2=transaction)
+    monkeypatch.setitem(sys.modules, "spidev", SimpleNamespace(SpiDev=lambda: dev))
+    with Pairlane(SpiDevTransport()) as host:
+        assert host.verify_id() == 0x5031
+        assert host.read_reg(2, 0x11) == 0x5031
+        host.write_reg(2, 0x11, 0x1234)
+    assert calls == [bytes.fromhex(frame) for frame in (
+        "2000000000000000", "2211000000000000", "12111234")]

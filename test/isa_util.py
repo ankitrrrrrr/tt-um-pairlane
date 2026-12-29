@@ -94,6 +94,8 @@ def enc(op, a=0, b=0, delay=0, side=0, side_tgt=0):
 
 
 def asm_jmp(cond, target, delay=0, side=0, side_tgt=0):
+    if not 0 <= target <= 31:
+        raise ValueError("JMP needs a 5-bit target (0..31)")
     return enc(JMP, a=cond, b=target, delay=delay, side=side, side_tgt=side_tgt)
 
 

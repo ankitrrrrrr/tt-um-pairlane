@@ -1,0 +1,9 @@
+126 tests
+host_spi.v 5/5 (100.00%)
+imem.v 4/4 (100.00%)
+lane.v 75/75 (100.00%)
+pin_map.v 14/15 (93.33%)
+tt_um_pairlane.v 55/55 (100.00%)
+Total 153/154 (99.35%)
+Unhit pin_map.v 62 47 (lane_en[ln[1:0]+:1]==1 && (idx_q != idx_p)==1 && taken[idx_q+:1]==0) => 1
+Stall operands 80/80

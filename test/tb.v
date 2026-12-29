@@ -57,6 +57,7 @@ module tb;
         .clk    (clk),
         .rst_n  (rst_n)
     );
+`include "monitor.svh"
 `endif
 endmodule
 `default_nettype wire

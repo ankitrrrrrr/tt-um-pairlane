@@ -16,10 +16,10 @@ for path in src test verif driver scripts docs; do
 done
 mkdir "$out/test"
 cp -R src verif driver scripts docs "$out/"
-cp test/*.py test/Makefile test/tb.v "$out/test/"
+cp test/*.py test/Makefile test/tb.v test/monitor.svh "$out/test/"
 cd "$out"
 if [[ $# == 0 ]]; then
-  set -- test test_engine test_uart test_spi test_i2c test_smbus test_can_prog test_onewire test_dft test_concurrency test_differential
+  set -- test test_engine test_uart test_spi test_i2c test_smbus test_can_prog test_onewire test_dft test_concurrency test_differential test_framing test_live test_pulse test_boundaries test_corners test_qualification test_conditions test_decisions test_gate_extra test_live_pins
 fi
 status=0
 for suite in "$@"; do

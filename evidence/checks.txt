@@ -1,0 +1,17 @@
+Local formal checks
+Pin ownership and priority    PASS
+FIFO reset and induction     PASS
+Stopped lane state           PASS
+Pairing equations            PASS
+Instruction memory reset     PASS
+Write and distinct-address preservation   PASS
+Host counter reset and induction          PASS
+RX push with valid occupancy              PASS
+Top write interlock                       PASS
+Negative control with count 5             EXPECTED COUNTEREXAMPLE
+misroute pair_and_restore DETECTED
+timing pair_and_restore DETECTED
+alias test_diff_mov_to_pc_high DETECTED
+wrap test_diff_pc_wrap DETECTED
+early_full conditional_paths DETECTED
+wrong_data random_mov_120 DETECTED

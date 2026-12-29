@@ -5,7 +5,7 @@ ifeq ($(strip $(filter yes,$(GATES)) $(COCOTB_TEST_MODULES) $(MAKECMDGOALS)),)
 .DEFAULT_GOAL := regression
 .PHONY: regression
 regression:
-	../scripts/regress.sh
+	bash ../scripts/regress.sh
 else
 FST ?= -fst
 TOPLEVEL_LANG ?= verilog
@@ -33,8 +33,13 @@ VERILOG_SOURCES += $(CURDIR)/gate_level_netlist.v
 COCOTB_TEST_MODULES ?= test,test_concurrency
 endif
 
+ifeq ($(SIM),verilator)
+COMPILE_ARGS += --coverage-line --coverage-toggle -Wno-fatal --timing
+else
 COMPILE_ARGS += -g2012
+endif
 COMPILE_ARGS += -I$(SRC_DIR)
+CUSTOM_COMPILE_DEPS += $(CURDIR)/monitor.svh
 VERILOG_SOURCES += $(CURDIR)/tb.v
 TOPLEVEL = tb
 # Explicit single-simulation target. Full RTL discovery lives in regress.sh.

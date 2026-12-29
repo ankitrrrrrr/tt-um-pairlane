@@ -203,7 +203,7 @@ class DiffHost:
 
 
 async def run_diff(dut, program, expected_rx, preload=(), div=8, psel=0x10,
-                   pinmode=0, shift_dir=0, uio_in=0x02, loopback=0, od_mask=0):
+                   pinmode=0, shift_dir=0, uio_in=0x02, loopback=0, od_mask=0, stop_pc=None):
     """Reset, load identical lane-0 program into both chips, enable, poll both
     FSTAT RX counts, then pop and compare both RX sequences + final pads.
 
@@ -242,6 +242,12 @@ async def run_diff(dut, program, expected_rx, preload=(), div=8, psel=0x10,
     await ClockCycles(dut.clk, 50)
     t_out, t_oe = int(dut.uio_out.value), int(dut.uio_oe.value)
     g_out, g_oe = int(dut.g_uio_out.value), int(dut.g_uio_oe.value)
+    if stop_pc is not None:
+        for _ in range(2):
+            pcs = await host.read_pair(0, REG_PC)
+            assert tuple(pcs) == (stop_pc, stop_pc), (pcs, stop_pc)
+            status = await host.read_pair(0, 0x02)
+            assert all(x & 1 for x in status), status
     await host.end()
 
     assert tape_bytes == expected_rx, (
@@ -519,7 +525,7 @@ def prog_mov_to_pc_high():
     prog[35] = asm_pull(True)                      # 35 OSR = 0x5A (preload 2)
     prog[36] = asm_mov(MOV_DST_ISR, MOV_SRC_OSR)   # 36 ISR = OSR
     prog[37] = asm_push(True)                      # 37 push 0x5A
-    prog[38] = asm_jmp(JMP_ALWAYS, 38)             # 38 spin
+    prog[38] = asm_pull(True)                      # 38 stall on empty TX
     assert len(prog) == 40
     assert prog[2] == enc(5, a=0b101, b=(0b01 << 3) | 0b010)
     return prog
@@ -529,7 +535,7 @@ def prog_mov_to_pc_high():
 async def test_diff_mov_to_pc_high(dut):
     """(d) MOV-to-PC (fa101 ext01) jumps to word 35 in a 40-word program."""
     await run_diff(
-        dut, prog_mov_to_pc_high(), [0x5A], preload=[35, 0x5A], div=8,
+        dut, prog_mov_to_pc_high(), [0x5A], preload=[35, 0x5A], div=8, stop_pc=38,
         psel=pinsel(0, 1), uio_in=0x02, loopback=0,
     )
 
@@ -549,6 +555,6 @@ def prog_pc_wrap():
 async def test_diff_pc_wrap(dut):
     """(e) Fall-through past word 63 wraps PC to 0 (PULL then stalls, harmless)."""
     await run_diff(
-        dut, prog_pc_wrap(), [0x5A], preload=[0x5A, 63], div=8,
+        dut, prog_pc_wrap(), [0x5A], preload=[0x5A, 63], div=8, stop_pc=0,
         psel=pinsel(0, 1), uio_in=0x02, loopback=0,
     )

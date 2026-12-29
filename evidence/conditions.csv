@@ -1,0 +1,155 @@
+file,line,column,expression,hierarchy,hits
+host_spi.v,50,13,(rst_n==0) => 1,tb.user_project.u_host_spi,2217
+host_spi.v,50,13,(rst_n==1) => 0,tb.user_project.u_host_spi,18405866
+host_spi.v,84,35,((bitcnt < 6'h20)==0) => 0,tb.user_project.u_host_spi,51088
+host_spi.v,84,35,(sck_rise==0) => 0,tb.user_project.u_host_spi,17586833
+host_spi.v,84,35,(sck_rise==1 && (bitcnt < 6'h20)==1) => 1,tb.user_project.u_host_spi,817424
+imem.v,25,13,(rst_n==0) => 1,tb.user_project.g_lane[*].u_lane.i_imem,8868
+imem.v,25,13,(rst_n==1) => 0,tb.user_project.g_lane[*].u_lane.i_imem,73623464
+imem.v,37,13,(rst_n==0) => 1,tb.user_project.g_lane[*].u_lane.i_imem,8868
+imem.v,37,13,(rst_n==1) => 0,tb.user_project.g_lane[*].u_lane.i_imem,73623464
+lane.v,205,24,(c[14]==0 && b==0) => 0,tb.user_project.g_lane[*].u_lane,77
+lane.v,205,24,(c[14]==0 && b==1) => 1,tb.user_project.g_lane[*].u_lane,52
+lane.v,205,24,(c[14]==1 && b==0) => 1,tb.user_project.g_lane[*].u_lane,32
+lane.v,205,24,(c[14]==1 && b==1) => 0,tb.user_project.g_lane[*].u_lane,52
+lane.v,207,24,(fb==0) => 0,tb.user_project.g_lane[*].u_lane,129
+lane.v,207,24,(fb==1) => 1,tb.user_project.g_lane[*].u_lane,84
+lane.v,317,18,(phase_delay==0) => 0,tb.user_project.g_lane[*].u_lane,370426560
+lane.v,317,18,(tick==0) => 0,tb.user_project.g_lane[*].u_lane,381595178
+lane.v,317,18,(tick==1 && phase_delay==1) => 1,tb.user_project.g_lane[*].u_lane,212342
+lane.v,325,27,(exec_stall==0) => 0,tb.user_project.g_lane[*].u_lane,367461440
+lane.v,325,27,(tick==0) => 0,tb.user_project.g_lane[*].u_lane,381595178
+lane.v,325,27,(tick==1 && exec_stall==1) => 1,tb.user_project.g_lane[*].u_lane,982674
+lane.v,327,17,(armed==0) => 1,tb.user_project.g_lane[*].u_lane,2502
+lane.v,327,17,(armed==1) => 0,tb.user_project.g_lane[*].u_lane,980172
+lane.v,328,29,(side_en==0) => 0,tb.user_project.g_lane[*].u_lane,2480
+lane.v,328,29,(side_en==1 && side_tgt==0) => 1,tb.user_project.g_lane[*].u_lane,5
+lane.v,328,29,(side_tgt==1) => 0,tb.user_project.g_lane[*].u_lane,23
+lane.v,330,46,(q_od==1) => 0,tb.user_project.g_lane[*].u_lane,203
+lane.v,330,46,(side_en==0) => 0,tb.user_project.g_lane[*].u_lane,2480
+lane.v,330,46,(side_en==1 && side_tgt==1 && q_od==0) => 1,tb.user_project.g_lane[*].u_lane,11
+lane.v,330,46,(side_tgt==0) => 0,tb.user_project.g_lane[*].u_lane,2474
+lane.v,334,17,(armed==0) => 1,tb.user_project.g_lane[*].u_lane,341322
+lane.v,334,17,(armed==1) => 0,tb.user_project.g_lane[*].u_lane,1516
+lane.v,335,29,(side_en==0) => 0,tb.user_project.g_lane[*].u_lane,339828
+lane.v,335,29,(side_en==1 && side_tgt==0) => 1,tb.user_project.g_lane[*].u_lane,1476
+lane.v,335,29,(side_tgt==1) => 0,tb.user_project.g_lane[*].u_lane,24
+lane.v,337,46,(q_od==1) => 0,tb.user_project.g_lane[*].u_lane,80685
+lane.v,337,46,(side_en==0) => 0,tb.user_project.g_lane[*].u_lane,339828
+lane.v,337,46,(side_en==1 && side_tgt==1 && q_od==0) => 1,tb.user_project.g_lane[*].u_lane,12
+lane.v,337,46,(side_tgt==0) => 0,tb.user_project.g_lane[*].u_lane,339822
+lane.v,359,30,(taken==0) => 0,tb.user_project.g_lane[*].u_lane,129005
+lane.v,359,30,(taken==1) => 1,tb.user_project.g_lane[*].u_lane,213833
+lane.v,364,38,(gang_en==0) => 0,tb.user_project.g_lane[*].u_lane,325916
+lane.v,364,38,(gang_en==1) => 1,tb.user_project.g_lane[*].u_lane,16922
+lane.v,365,38,(gang_en==0) => 0,tb.user_project.g_lane[*].u_lane,325916
+lane.v,365,38,(gang_en==1) => 1,tb.user_project.g_lane[*].u_lane,16922
+lane.v,385,48,((fa != 3'h4)==0) => 0,tb.user_project.g_lane[*].u_lane,6022
+lane.v,385,48,((fa != 3'h5)==0) => 0,tb.user_project.g_lane[*].u_lane,739
+lane.v,385,48,(crc_mask==0) => 0,tb.user_project.g_lane[*].u_lane,338195
+lane.v,385,48,(crc_mask==1 && (fa != 3'h4)==1 && (fa != 3'h5)==1) => 1,tb.user_project.g_lane[*].u_lane,4632
+lane.v,400,35,(p_od==0) => 1,tb.user_project.g_lane[*].u_lane,261259
+lane.v,400,35,(p_od==1) => 0,tb.user_project.g_lane[*].u_lane,81579
+lane.v,402,35,(q_od==0) => 1,tb.user_project.g_lane[*].u_lane,261597
+lane.v,402,35,(q_od==1) => 0,tb.user_project.g_lane[*].u_lane,81241
+lane.v,424,51,((fb[4:3] == 2'h1)==0) => 0,tb.user_project.g_lane[*].u_lane,261958
+lane.v,424,51,((fb[4:3] == 2'h1)==1) => 1,tb.user_project.g_lane[*].u_lane,80880
+lane.v,493,25,(tx_empty_w==0) => 1,tb.user_project.g_lane[*].u_lane,38707
+lane.v,493,25,(tx_empty_w==1) => 0,tb.user_project.g_lane[*].u_lane,304131
+lane.v,509,25,(rx_full_w==0) => 1,tb.user_project.g_lane[*].u_lane,342111
+lane.v,509,25,(rx_full_w==1) => 0,tb.user_project.g_lane[*].u_lane,727
+lane.v,531,13,(rst_n==0) => 1,tb.user_project.g_lane[*].u_lane,8868
+lane.v,531,13,(rst_n==1) => 0,tb.user_project.g_lane[*].u_lane,73623464
+lane.v,601,22,(dft_freeze==0) => 1,tb.user_project.g_lane[*].u_lane,73588032
+lane.v,601,22,(dft_freeze==1) => 0,tb.user_project.g_lane[*].u_lane,35420
+lane.v,602,17,(run==0) => 1,tb.user_project.g_lane[*].u_lane,56171044
+lane.v,602,17,(run==1) => 0,tb.user_project.g_lane[*].u_lane,17416988
+lane.v,609,23,(pc_we==0) => 0,tb.user_project.g_lane[*].u_lane,73586868
+lane.v,609,23,(pc_we==1 && run==0) => 1,tb.user_project.g_lane[*].u_lane,1164
+lane.v,609,23,(run==1) => 0,tb.user_project.g_lane[*].u_lane,17416988
+lane.v,644,34,((tx_cnt < 3'h4)==0) => 0,tb.user_project.g_lane[*].u_lane,38902
+lane.v,644,34,(tx_push==0) => 0,tb.user_project.g_lane[*].u_lane,73586842
+lane.v,644,34,(tx_push==1 && (tx_cnt < 3'h4)==1) => 1,tb.user_project.g_lane[*].u_lane,602
+lane.v,652,24,((rx_cnt == 3'h0)==0) => 0,tb.user_project.g_lane[*].u_lane,537499
+lane.v,652,24,(rx_pop==0) => 0,tb.user_project.g_lane[*].u_lane,73587691
+lane.v,652,24,(rx_pop==1 && (rx_cnt == 3'h0)==1) => 1,tb.user_project.g_lane[*].u_lane,6
+lane.v,655,37,((rx_cnt != 3'h0)==0) => 0,tb.user_project.g_lane[*].u_lane,73050533
+lane.v,655,37,(n_rx_push==0) => 0,tb.user_project.g_lane[*].u_lane,73587644
+lane.v,655,37,(n_rx_push==1 && rx_pop==1 && (rx_cnt != 3'h0)==1) => 1,tb.user_project.g_lane[*].u_lane,2
+lane.v,655,37,(rx_pop==0) => 0,tb.user_project.g_lane[*].u_lane,73587691
+lane.v,659,36,((rx_cnt < 3'h4)==0) => 0,tb.user_project.g_lane[*].u_lane,120172
+lane.v,659,36,(n_rx_push==0) => 0,tb.user_project.g_lane[*].u_lane,73587644
+lane.v,659,36,(n_rx_push==1 && (rx_cnt < 3'h4)==1) => 1,tb.user_project.g_lane[*].u_lane,386
+lane.v,663,33,((rx_cnt != 3'h0)==0) => 0,tb.user_project.g_lane[*].u_lane,73050271
+lane.v,663,33,(rx_pop==0) => 0,tb.user_project.g_lane[*].u_lane,73587306
+lane.v,663,33,(rx_pop==1 && (rx_cnt != 3'h0)==1) => 1,tb.user_project.g_lane[*].u_lane,333
+pin_map.v,51,29,(lane_en[ln[1:0]+:1]==0) => 0,tb.user_project.u_pin_map,35460547
+pin_map.v,51,29,(lane_en[ln[1:0]+:1]==1 && taken[idx_p+:1]==0) => 1,tb.user_project.u_pin_map,153976
+pin_map.v,51,29,(taken[idx_p+:1]==1) => 0,tb.user_project.u_pin_map,60332138
+pin_map.v,53,34,(od==0) => 0,tb.user_project.u_pin_map,93923537
+pin_map.v,53,34,(od==1) => 1,tb.user_project.u_pin_map,9109314
+pin_map.v,54,34,(od==0) => 0,tb.user_project.u_pin_map,93923537
+pin_map.v,54,34,(od==1) => 1,tb.user_project.u_pin_map,9109314
+pin_map.v,62,47,((idx_q != idx_p)==0) => 0,tb.user_project.u_pin_map,94985591
+pin_map.v,62,47,(lane_en[ln[1:0]+:1]==0) => 0,tb.user_project.u_pin_map,35460547
+pin_map.v,62,47,(lane_en[ln[1:0]+:1]==1 && (idx_q != idx_p)==1 && taken[idx_q+:1]==0) => 1,tb.user_project.u_pin_map,0
+pin_map.v,62,47,(taken[idx_q+:1]==1) => 0,tb.user_project.u_pin_map,60332138
+pin_map.v,64,34,(od==0) => 0,tb.user_project.u_pin_map,94704540
+pin_map.v,64,34,(od==1) => 1,tb.user_project.u_pin_map,8458399
+pin_map.v,65,34,(od==0) => 0,tb.user_project.u_pin_map,94704540
+pin_map.v,65,34,(od==1) => 1,tb.user_project.u_pin_map,8458399
+tt_um_pairlane.v,189,34,(dft_active==1) => 0,tb.user_project,59478
+tt_um_pairlane.v,189,34,(h_ln_ok==0) => 0,tb.user_project,228096
+tt_um_pairlane.v,189,34,(word_done==0) => 0,tb.user_project,95637921
+tt_um_pairlane.v,189,34,(word_done==1 && h_ln_ok==1 && dft_active==0) => 1,tb.user_project,129997
+tt_um_pairlane.v,190,52,((h_addr < 8'h40)==0) => 0,tb.user_project,120
+tt_um_pairlane.v,190,52,((h_op == OP_WIM)==0) => 0,tb.user_project,44089
+tt_um_pairlane.v,190,52,((h_op == OP_WIM)==1 && (lane_en[h_lane])==0 && (h_addr < 8'h40)==1) => 1,tb.user_project,85783
+tt_um_pairlane.v,190,52,((lane_en[h_lane])==1) => 0,tb.user_project,24154
+tt_um_pairlane.v,193,37,((h_addr == 8'h14)==0) => 0,tb.user_project,13113
+tt_um_pairlane.v,193,37,((h_addr == 8'h14)==1 && (lane_en[h_lane])==0) => 1,tb.user_project,5827
+tt_um_pairlane.v,193,37,((lane_en[h_lane])==1) => 0,tb.user_project,1115
+tt_um_pairlane.v,195,42,((h_addr == 8'h15)==0) => 0,tb.user_project,9998
+tt_um_pairlane.v,195,42,((h_addr == 8'h15)==1 && (lane_en[h_lane])==0) => 1,tb.user_project,3115
+tt_um_pairlane.v,195,42,((lane_en[h_lane])==1) => 0,tb.user_project,1115
+tt_um_pairlane.v,197,42,((h_addr == 8'h17)==0) => 0,tb.user_project,9978
+tt_um_pairlane.v,197,42,((h_addr == 8'h17)==1 && (lane_en[h_lane])==0) => 1,tb.user_project,20
+tt_um_pairlane.v,197,42,((lane_en[h_lane])==1) => 0,tb.user_project,1115
+tt_um_pairlane.v,201,40,((h_addr == 8'h16)==0) => 0,tb.user_project,23482
+tt_um_pairlane.v,201,40,((h_op == OP_RD)==0) => 0,tb.user_project,13382
+tt_um_pairlane.v,201,40,((h_op == OP_RD)==1 && (h_addr == 8'h16)==1) => 1,tb.user_project,1782
+tt_um_pairlane.v,216,29,((lane_en[2'h3])==0) => 0,tb.user_project,95263498
+tt_um_pairlane.v,216,29,((lane_en[2'h3])==1 && global_en==1) => 1,tb.user_project,498844
+tt_um_pairlane.v,216,29,(global_en==0) => 0,tb.user_project,18989509
+tt_um_pairlane.v,216,55,((lane_en[2'h2])==0) => 0,tb.user_project,95282598
+tt_um_pairlane.v,216,55,((lane_en[2'h2])==1 && global_en==1) => 1,tb.user_project,247132
+tt_um_pairlane.v,216,55,(global_en==0) => 0,tb.user_project,18989509
+tt_um_pairlane.v,217,29,((lane_en[2'h1])==0) => 0,tb.user_project,59960730
+tt_um_pairlane.v,217,29,((lane_en[2'h1])==1 && global_en==1) => 1,tb.user_project,35338028
+tt_um_pairlane.v,217,29,(global_en==0) => 0,tb.user_project,18989509
+tt_um_pairlane.v,217,55,((lane_en[2'h0])==0) => 0,tb.user_project,42174452
+tt_um_pairlane.v,217,55,((lane_en[2'h0])==1 && global_en==1) => 1,tb.user_project,52854850
+tt_um_pairlane.v,217,55,(global_en==0) => 0,tb.user_project,18989509
+tt_um_pairlane.v,221,76,((h_lane == 2'h2)==0) => 0,tb.user_project,58920112
+tt_um_pairlane.v,221,76,((h_lane == 2'h2)==1) => 1,tb.user_project,277939
+tt_um_pairlane.v,224,57,((h_lane == 2'h2)==0) => 0,tb.user_project,508240
+tt_um_pairlane.v,224,57,((h_lane == 2'h2)==1) => 1,tb.user_project,38016
+tt_um_pairlane.v,224,91,((h_lane == 2'h2)==0) => 0,tb.user_project,508240
+tt_um_pairlane.v,224,91,((h_lane == 2'h2)==1) => 1,tb.user_project,38016
+tt_um_pairlane.v,227,49,((rx_empty[h_lane])==0) => 0,tb.user_project,95180
+tt_um_pairlane.v,227,49,((rx_empty[h_lane])==1) => 1,tb.user_project,564423
+tt_um_pairlane.v,237,13,(rst_n==0) => 1,tb.user_project,2217
+tt_um_pairlane.v,237,13,(rst_n==1) => 0,tb.user_project,18405866
+tt_um_pairlane.v,272,32,((h_op == OP_WR)==0) => 0,tb.user_project,6114894
+tt_um_pairlane.v,272,32,(word_done==0) => 0,tb.user_project,18380319
+tt_um_pairlane.v,272,32,(word_done==1 && (h_op == OP_WR)==1) => 1,tb.user_project,3856
+tt_um_pairlane.v,278,29,(h_wdata[0]==0) => 1,tb.user_project,165
+tt_um_pairlane.v,278,29,(h_wdata[0]==1) => 0,tb.user_project,1
+tt_um_pairlane.v,286,30,((lane_en[h_lane])==0) => 1,tb.user_project,2604
+tt_um_pairlane.v,286,30,((lane_en[h_lane])==1) => 0,tb.user_project,21
+tt_um_pairlane.v,288,58,((h_wdata == 16'h0)==0) => 0,tb.user_project,1917
+tt_um_pairlane.v,288,58,((h_wdata == 16'h0)==1) => 1,tb.user_project,687
+tt_um_pairlane.v,314,13,(rst_n==0) => 1,tb.user_project,2217
+tt_um_pairlane.v,314,13,(rst_n==1) => 0,tb.user_project,18405866
+tt_um_pairlane.v,319,17,(dft_sampled==0) => 1,tb.user_project,206
+tt_um_pairlane.v,319,17,(dft_sampled==1) => 0,tb.user_project,18405660

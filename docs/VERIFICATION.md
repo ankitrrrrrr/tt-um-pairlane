@@ -1,5 +1,7 @@
 # Verification write-up
 
+See the [expanded verification report](EVIDENCE.md) for the 126 RTL tests, 22 gate-level tests, coverage and limitations. The original results below document the December 26 baseline.
+
 December 26, 2026. Run `scripts/regress.sh` for separate production-top
 simulations with retained XML and waveforms. No aggregate functional coverage,
 silicon validation or routed signoff is implied by these results.
